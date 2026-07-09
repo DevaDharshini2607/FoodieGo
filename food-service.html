@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Service - Foodie Goo</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+        integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="design.css">
+    <style>
+        body {
+            background-color: #f9fbfe;
+            color: #323f4b;
+            font-family: 'Roboto', sans-serif;
+            padding-top: 0 !important;
+        }
+
+        .details-hero {
+            background: linear-gradient(135deg, rgba(24, 59, 86, 0.95), rgba(13, 36, 54, 0.95)),
+                url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            border-bottom: 4px solid #d0b200;
+        }
+
+        .back-link {
+            color: #d0b200;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #a58d00;
+            text-decoration: none;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #d0b200;
+            margin-bottom: 15px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 20px;
+            border: 1px solid #e5eaf4;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Hero Header -->
+    <div class="details-hero text-center">
+        <div class="container">
+            <a href="index.html" class="back-link mb-4 d-inline-block">
+                <i class="fas fa-arrow-left mr-2"></i> Back to Home
+            </a>
+            <h1 class="display-4 font-weight-bold" style="font-family: 'Outfit';">Premium Food Service</h1>
+            <p class="lead text-light max-w-600 mx-auto">Experience high-end dining and catering delivered to your front
+                door steps.</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-12 col-lg-7 mb-4">
+                <div class="content-card p-4 p-md-5 h-100">
+                    <h2 class="font-weight-bold mb-4" style="color: #183b56;">Five-Star Culinary Excellence</h2>
+                    <p class="text-secondary leading-relaxed">
+                        At Foodie Goo, we believe food service is more than just delivery; it is a full culinary
+                        experience. Our dedicated team of gourmet chefs prepares every dish with identical standards to
+                        five-star sit-down establishments.
+                    </p>
+                    <p class="text-secondary leading-relaxed">
+                        Every single order is packaged using custom-vented thermal boxes to maintain optimal moisture
+                        levels and temperature structure. Whether you order hot chicken starters, flaky fresh fish, or
+                        dynamic desserts, they arrive looking and tasting exactly as intended.
+                    </p>
+
+                    <h4 class="font-weight-bold mt-4 mb-3" style="color: #183b56;">What We Ensure:</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-3 d-flex align-items-start">
+                            <i class="fas fa-check-circle text-warning mr-3 mt-1"></i>
+                            <span><strong>Premium Temperature Control:</strong> Heated compartments preserve hot
+                                starters while keep desserts perfectly chilled during transport.</span>
+                        </li>
+                        <li class="mb-3 d-flex align-items-start">
+                            <i class="fas fa-check-circle text-warning mr-3 mt-1"></i>
+                            <span><strong>Eco-Friendly Packaging:</strong> We use food-grade, biodegradable materials
+                                that are strictly non-toxic and spill-proof.</span>
+                        </li>
+                        <li class="mb-3 d-flex align-items-start">
+                            <i class="fas fa-check-circle text-warning mr-3 mt-1"></i>
+                            <span><strong>Contactless Fast Delivery:</strong> Highly-trained handling professionals
+                                deliver meals to your door within 30-45 minutes.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-5 mb-4">
+                <div class="row">
+                    <div class="col-12 mb-4">
+                        <div class="content-card p-4 text-center">
+                            <i class="fas fa-truck-moving feature-icon"></i>
+                            <h4 class="font-weight-bold" style="color: #183b56;">Express Dispatch</h4>
+                            <p class="text-muted small">Orders are dispatched within 10 minutes of hot preparation to
+                                minimize waiting periods.</p>
+                        </div>
+                    </div>
+                    <div class="col-12 mb-4">
+                        <div class="content-card p-4 text-center">
+                            <i class="fas fa-concierge-bell feature-icon"></i>
+                            <h4 class="font-weight-bold" style="color: #183b56;">Special Requests</h4>
+                            <p class="text-muted small">Specify dietary preferences, spice adjustments, and custom
+                                instructions directly during your checkout.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-section pt-4 pb-4 text-center text-white" style="background-color: #0d2436;">
+        <p class="mb-0 small text-muted">&copy; 2026 Foodie Goo. Premium Food Service Division. All Rights Reserved.</p>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>

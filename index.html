@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+        integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
+    <link rel="stylesheet" href="design.css" />
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
+        integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"
+        integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN"
+        crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"
+        integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV"
+        crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/ac42c3b1f7.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top p-0 flex-column align-items-stretch">
+        <div class="container-fluid py-2 px-3 px-md-4">
+            <a class="navbar-brand" href="#">
+                <img src="foodiego-logo.png" class="food-munch-logo" />
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav ml-auto align-items-center">
+                    <a class="nav-link active" id="navItem1" href="#wcuSection">
+                        Why Choose Us?
+                        <span class="sr-only">(current)</span>
+                    </a>
+                    <a class="nav-link" href="#exploreMenuSection" id="navItem2">Explore Menu</a>
+                    <a class="nav-link" href="#deliveryPaymentSection" id="navItem3">Delivery & Payment</a>
+                    <a class="nav-link" href="#followUsSection" id="navItem4">Follow Us</a>
+                </div>
+            </div>
+        </div>
+        <div class="promo-marquee-container">
+            <div class="promo-marquee-track">
+                <span class="marquee-item"><i class="fas fa-bullhorn text-warning mr-1"></i> Use code <strong
+                        class="code-badge">FOODIEGOO50</strong> for 50% OFF!</span>
+                <span class="marquee-item"><i class="fas fa-star text-warning mr-1"></i> Use code <strong
+                        class="code-badge">SAVE10</strong> for 10% OFF!</span>
+                <span class="marquee-item"><i class="fas fa-fire text-warning mr-1"></i> Use code <strong
+                        class="code-badge">FEAST20</strong> for 20% OFF!</span>
+                <span class="marquee-item"><i class="fas fa-gift text-warning mr-1"></i> Use code <strong
+                        class="code-badge">DELISH30</strong> for 30% OFF!</span>
+                <span class="marquee-item"><i class="fas fa-crown text-warning mr-1"></i> Use code <strong
+                        class="code-badge">SUPER40</strong> for 40% OFF!</span>
+                <span class="marquee-item"><i class="fas fa-percent text-warning mr-1"></i> Use code <strong
+                        class="code-badge">GOLDEN25</strong> for 25% OFF!</span>
+                <span class="marquee-item"><i class="fas fa-wallet text-warning mr-1"></i> Use code <strong
+                        class="code-badge">WELCOME100</strong> for ₹100 Off!</span>
+
+                <!-- Repeated for seamless loop -->
+                <span class="marquee-item"><i class="fas fa-bullhorn text-warning mr-1"></i> Use code <strong
+                        class="code-badge">FOODIEGOO50</strong> for 50% OFF!</span>
+                <span class="marquee-item"><i class="fas fa-star text-warning mr-1"></i> Use code <strong
+                        class="code-badge">SAVE10</strong> for 10% OFF!</span>
+                <span class="marquee-item"><i class="fas fa-fire text-warning mr-1"></i> Use code <strong
+                        class="code-badge">FEAST20</strong> for 20% OFF!</span>
+                <span class="marquee-item"><i class="fas fa-gift text-warning mr-1"></i> Use code <strong
+                        class="code-badge">DELISH30</strong> for 30% OFF!</span>
+                <span class="marquee-item"><i class="fas fa-crown text-warning mr-1"></i> Use code <strong
+                        class="code-badge">SUPER40</strong> for 40% OFF!</span>
+                <span class="marquee-item"><i class="fas fa-percent text-warning mr-1"></i> Use code <strong
+                        class="code-badge">GOLDEN25</strong> for 25% OFF!</span>
+                <span class="marquee-item"><i class="fas fa-wallet text-warning mr-1"></i> Use code <strong
+                        class="code-badge">WELCOME100</strong> for ₹100 Off!</span>
+            </div>
+        </div>
+    </nav>
+    <div class="banner-section-bg-container d-flex justify-content-center flex-column">
+        <div class="text-center">
+            <h1 class="banner-heading mb-3">Get Delicious Food Anytime</h1>
+            <p class="banner-caption mb-4">Eat Smart & Healthy</p>
+            <a href="#exploreMenuSection"><button class="custom-button">View Menu</button></a>
+
+        </div>
+    </div>
+    <div class="wcu-section pt-5 pb-5" id="wcuSection">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h1 class="wcu-section-heading">Why Choose Us?</h1>
+                    <p class="wcu-section-description">
+                        We use both original recipes and classic versions of famous food
+                        items.
+                    </p>
+                </div>
+                <div class="col-12 col-md-4 mb-4">
+                    <a href="food-service.html" class="text-decoration-none text-reset d-block h-100">
+                        <div class="wcu-card p-4 h-100 d-flex flex-column align-items-center justify-content-start">
+                            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=80"
+                                class="wcu-card-image mb-3" alt="Food Service" />
+                            <h1 class="wcu-card-title">Food Service</h1>
+                            <p class="wcu-card-description mt-2">
+                                Experience fine dining at the comfort of your home. All our
+                                orders are carefully packed and arranged to give you the nothing
+                                less than perfect.
+                            </p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-12 col-md-4 mb-4">
+                    <a href="fresh-food.html" class="text-decoration-none text-reset d-block h-100">
+                        <div class="wcu-card p-4 h-100 d-flex flex-column align-items-center justify-content-start">
+                            <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=400&q=80"
+                                class="wcu-card-image mb-3" alt="Fresh Food" />
+                            <h1 class="wcu-card-title">Fresh Food</h1>
+                            <p class="wcu-card-description mt-2">
+                                The Fresh Food group provides fresh-cut fruits and vegetables
+                                directly picked from our partner farms and farm houses so that
+                                you always get them tree to plate.
+                            </p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-12 col-md-4 mb-4">
+                    <a href="best-offers.html" class="text-decoration-none text-reset d-block h-100">
+                        <div class="wcu-card p-4 h-100 d-flex flex-column align-items-center justify-content-start">
+                            <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=400&q=80"
+                                class="wcu-card-image mb-3" alt="Best Offers" />
+                            <h1 class="wcu-card-title">Best Offers</h1>
+                            <p class="wcu-card-description mt-2">
+                                Food Coupons & Offers upto
+                                <span class="offers">50% OFF</span>
+                                and Exclusive Promo Codes on All Online Food Orders.
+                            </p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="explore-menu-section pt-5 pb-5" id="exploreMenuSection">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h1 class="menu-section-heading">Explore Menu</h1>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3 mb-4">
+                    <div class="menu-item-card p-3 h-100 d-flex flex-column justify-content-between"
+                        style="cursor: pointer;" onclick="openCategoryModal('non-veg')">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=450&q=80"
+                                class="menu-item-image w-100" alt="Non-Veg Starters" />
+                            <h1 class="menu-card-title">Non-Veg Starters</h1>
+                        </div>
+                        <a href="javascript:void(0)" class="menu-item-link mt-2">
+                            View All
+                            <svg width="16px" height="16px" viewBox="0 0 16 16" class="bi bi-arrow-right-short"
+                                fill="#d0b200" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd"
+                                    d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3 mb-4">
+                    <div class="menu-item-card p-3 h-100 d-flex flex-column justify-content-between"
+                        style="cursor: pointer;" onclick="openCategoryModal('veg')">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=450&q=80"
+                                class="menu-item-image w-100" alt="Veg Starters" />
+                            <h1 class="menu-card-title">Veg Starters</h1>
+                        </div>
+                        <a href="javascript:void(0)" class="menu-item-link mt-2">
+                            View All
+                            <svg width="16px" height="16px" viewBox="0 0 16 16" class="bi bi-arrow-right" fill="#d0b200"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd"
+                                    d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3 mb-4">
+                    <div class="menu-item-card p-3 h-100 d-flex flex-column justify-content-between"
+                        style="cursor: pointer;" onclick="openCategoryModal('soups')">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1665594051407-7385d281ad76?auto=format&fit=crop&w=450&q=80"
+                                class="menu-item-image w-100" alt="Soups" />
+                            <h1 class="menu-card-title">Soups</h1>
+                        </div>
+                        <a href="javascript:void(0)" class="menu-item-link mt-2">
+                            View All
+                            <svg width="16px" height="16px" viewBox="0 0 16 16" class="bi bi-arrow-right" fill="#d0b200"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd"
+                                    d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3 mb-4">
+                    <div class="menu-item-card p-3 h-100 d-flex flex-column justify-content-between"
+                        style="cursor: pointer;" onclick="openCategoryModal('seafood')">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=450&q=80"
+                                class="menu-item-image w-100" alt="Fish & Seafood" />
+                            <h1 class="menu-card-title">Fish & Sea food</h1>
+                        </div>
+                        <a href="javascript:void(0)" class="menu-item-link mt-2">
+                            View All
+                            <svg width="16px" height="16px" viewBox="0 0 16 16" class="bi bi-arrow-right" fill="#d0b200"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd"
+                                    d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3 mb-4">
+                    <div class="menu-item-card p-3 h-100 d-flex flex-column justify-content-between"
+                        style="cursor: pointer;" onclick="openCategoryModal('main-course')">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=450&q=80"
+                                class="menu-item-image w-100" alt="Main Course" />
+                            <h1 class="menu-card-title">Main Course</h1>
+                        </div>
+                        <a href="javascript:void(0)" class="menu-item-link mt-2">
+                            View All
+                            <svg width="16px" height="16px" viewBox="0 0 16 16" class="bi bi-arrow-right" fill="#d0b200"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd"
+                                    d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3 mb-4">
+                    <div class="menu-item-card p-3 h-100 d-flex flex-column justify-content-between"
+                        style="cursor: pointer;" onclick="openCategoryModal('noodles')">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=450&q=80"
+                                class="menu-item-image w-100" alt="Noodles" />
+                            <h1 class="menu-card-title">Noodles</h1>
+                        </div>
+                        <a href="javascript:void(0)" class="menu-item-link mt-2">
+                            View All
+                            <svg width="16px" height="16px" viewBox="0 0 16 16" class="bi bi-arrow-right" fill="#d0b200"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd"
+                                    d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3 mb-4">
+                    <div class="menu-item-card p-3 h-100 d-flex flex-column justify-content-between"
+                        style="cursor: pointer;" onclick="openCategoryModal('salads')">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=450&q=80"
+                                class="menu-item-image w-100" alt="Salads" />
+                            <h1 class="menu-card-title">Salads</h1>
+                        </div>
+                        <a href="javascript:void(0)" class="menu-item-link mt-2">
+                            View All
+                            <svg width="16px" height="16px" viewBox="0 0 16 16" class="bi bi-arrow-right" fill="#d0b200"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd"
+                                    d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3 mb-4">
+                    <div class="menu-item-card p-3 h-100 d-flex flex-column justify-content-between"
+                        style="cursor: pointer;" onclick="openCategoryModal('desserts')">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=450&q=80"
+                                class="menu-item-image w-100" alt="Desserts" />
+                            <h1 class="menu-card-title">Desserts</h1>
+                        </div>
+                        <a href="javascript:void(0)" class="menu-item-link mt-2">
+                            View All
+                            <svg width="16px" height="16px" viewBox="0 0 16 16" class="bi bi-arrow-right" fill="#d0b200"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd"
+                                    d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="healthy-food-section pt-5 pb-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-5">
+                    <div class="text-center">
+                        <img src="https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/healthy-food-plate-img.png"
+                            class="healthy-food-section-img" />
+                    </div>
+                </div>
+                <div class="col-12 col-md-7">
+                    <h1 class="healthy-food-section-heading">
+                        Fresh, Healthy, Organic, Delicious Fruits
+                    </h1>
+                    <p class="healthy-food-section-description">
+                        Say no to harmful chemicals and go fully organic with our range of
+                        fresh fruits and veggies. Pamper your body and your senses with
+                        the true and unadulterated gifts from mother nature. with the true
+                        and unadulterated gifts from mother nature.
+                    </p>
+                    <a href="https://www.youtube.com/shorts/qTo7Y_P32f8" target="_blank" class="text-decoration-none">
+                        <button class="custom-button">Watch Video</button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="delivery-and-payment-section pt-5 pb-5" id="deliveryPaymentSection">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-5 order-1 order-md-2">
+                    <div class="text-center">
+                        <img src="https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/delivery-payment-section-img.png"
+                            class="delivery-and-payment-section-img" />
+                    </div>
+                </div>
+                <div class="col-12 col-md-7 order-2 order-md-1">
+                    <h1 class="delivery-and-payment-section-heading">
+                        Delivery and Payment
+                    </h1>
+                    <p class="delivery-and-payment-section-description">
+                        Enjoy hassle-free payment with the plenitude of payment options
+                        available for you. Get live tracking and locate your food on a
+                        live map. It's quite a sight to see your food arrive to your door.
+                        Plus, you get a 5% discount on every order every time you pay
+                        online.
+                    </p>
+                    <button class="custom-button" onclick="openCartDrawer()">Order Now</button>
+                    <div class="mt-3">
+                        <img src="https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/visa-card-img.png"
+                            class="payment-card-img" />
+                        <img src="https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/master-card-img.png"
+                            class="payment-card-img" />
+                        <img src="https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/paypal-card-img.png"
+                            class="payment-card-img" />
+                        <img src="https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/american-express-img.png"
+                            class="payment-card-img" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="thanking-customers-section pt-5 pb-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-7 d-flex flex-column justify-content-center">
+                    <h1 class="thanking-customers-section-heading">
+                        Thank you for being a valuable customer to us.
+                    </h1>
+                    <p class="thanking-customers-section-description">
+                        We have a surprise gift for you
+                    </p>
+                    <div class="d-md-none">
+                        <img src="https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/thanking-customers-section-img.png"
+                            class="thanking-customers-section-img" />
+                    </div>
+                    <div>
+                        <button type="button" class="custom-button" data-toggle="modal" data-target="#exampleModal">
+                            Redeem Gift
+                        </button>
+                        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+                            aria-hidden="true">
+                            <div class="modal-dialog mt-5">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title thanking-customers-section-modal-title"
+                                            id="exampleModalLabel">
+                                            Gift Voucher
+                                        </h5>
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <img src="https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/gift-voucher-img.png"
+                                            class="w-100" />
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                                            Close
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-5 d-none d-md-block">
+                    <img src="https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/thanking-customers-section-img.png"
+                        class="thanking-customers-section-img" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="follow-us-section pt-5 pb-5" id="followUsSection">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h1 class="follow-us-section-heading">Follow Us</h1>
+                </div>
+                <div class="col-12">
+                    <div class="d-flex flex-row justify-content-center">
+                        <a href="https://twitter.com" target="_blank" class="text-decoration-none">
+                            <div class="follow-us-icon-container">
+                                <img src="https://img.icons8.com/color/100/twitter--v1.png" alt="Twitter Logo"
+                                    style="width: 38px; height: 38px; object-fit: contain;">
+                            </div>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" class="text-decoration-none">
+                            <div class="follow-us-icon-container">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg"
+                                    alt="Instagram Logo" style="width: 36px; height: 36px; object-fit: contain;">
+                            </div>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" class="text-decoration-none">
+                            <div class="follow-us-icon-container">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/2021_Facebook_icon.svg"
+                                    alt="Facebook Logo" style="width: 38px; height: 38px; object-fit: contain;">
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-section pt-5 pb-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <img src="foodiego-logo.png" class="food-munch-logo" />
+                    <h1 class="footer-section-mail-id">orderfood@foodiego.com</h1>
+                    <p class="footer-section-address">
+                        46, RA puram,Chennai,India,600028.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!-- Floating Cart Button -->
+        <a href="javascript:void(0)" class="floating-cart-btn" id="floatingCartButton" onclick="toggleCartDrawer()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round" style="color: white; vertical-align: middle;">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="badge badge-pill badge-danger cart-count-badge" id="cartCountBadge">0</span>
+        </a>
+
+        <!-- Slide Out Cart Drawer -->
+        <div id="cartDrawer" class="cart-drawer">
+            <div class="cart-drawer-header">
+                <h5>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round" class="mr-2"
+                        style="color: #d0b200; vertical-align: -3px;">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>My Food Bag
+                </h5>
+                <button type="button" class="close-btn" onclick="toggleCartDrawer()">&times;</button>
+            </div>
+            <div class="cart-drawer-body" id="cartItemsContainer">
+                <div class="text-center py-5 empty-cart-view" id="emptyCartView">
+                    <img src="https://assets.ccbp.in/frontend/react-js/nxt-trendz/nxt-trendz-empty-cart-img.png"
+                        class="empty-cart-img mb-3" style="width: 150px; opacity: 0.6;"
+                        onerror="this.onerror=null; this.src='https://img.icons8.com/ios/100/777777/shopping-bag.png'" />
+                    <p class="text-muted mb-3">Your food bag is empty. Add delicious items from the menu!</p>
+                    <button
+                        class="btn btn-warning rounded-pill px-4 font-weight-bold text-white shadow-sm text-uppercase"
+                        style="font-size: 12px; letter-spacing: 0.5px;"
+                        onclick="toggleCartDrawer(); window.location.href='#exploreMenuSection';">
+                        Go to Menu
+                    </button>
+                </div>
+                <div class="cart-items-list" id="cartItemsList" style="display: none;">
+                    <!-- Dynamically Rendered Cart Items Go Here -->
+                </div>
+            </div>
+            <div class="cart-drawer-footer" id="cartDrawerFooter" style="display: none;">
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Subtotal</span>
+                    <span class="font-weight-bold" id="cartSubtotal">₹0</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Delivery Charge</span>
+                    <span class="text-success font-weight-bold">FREE</span>
+                </div>
+                <div class="d-flex justify-content-between mb-3 border-top pt-2">
+                    <span class="font-weight-bold">Estimated Total</span>
+                    <span class="text-warning-custom font-weight-bold" id="cartTotal"
+                        style="font-size: 1.2rem;">₹0</span>
+                </div>
+                <button class="btn btn-warning btn-block checkout-btn text-white font-weight-bold"
+                    onclick="openCheckoutModal()">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+
+        <!-- Dynamic Category Menu Modal -->
+        <div class="modal fade" id="categoryMenuModal" tabindex="-1" role="dialog"
+            aria-labelledby="categoryMenuModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+                <div class="modal-content border-0 shadow" style="border-radius: 20px;">
+                    <div class="modal-header border-0 pb-0 pt-4 px-4 bg-light"
+                        style="border-top-left-radius: 20px; border-top-right-radius: 20px;">
+                        <h4 class="modal-title font-weight-bold text-dark" id="categoryMenuModalLabel">Menu Category
+                        </h4>
+                        <button type="button"
+                            class="close text-white bg-warning rounded-circle d-flex align-items-center justify-content-center"
+                            data-dismiss="modal" aria-label="Close"
+                            style="width: 32px; height: 32px; opacity: 1; border: none; font-size: 20px; padding-bottom: 2px;">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body px-4 pb-4 pt-3 bg-light"
+                        style="border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; max-height: 70vh; overflow-y: auto;">
+                        <div class="row pt-2" id="categoryItemsContainer">
+                            <!-- Loaded dynamically via js -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Billing Checkout Form Modal -->
+        <div class="modal fade" id="checkoutModal" tabindex="-1" role="dialog" aria-labelledby="checkoutModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content border-0" style="border-radius: 20px;">
+                    <div class="modal-header bg-warning text-white py-3"
+                        style="border-top-left-radius: 20px; border-top-right-radius: 20px;">
+                        <h5 class="modal-title font-weight-bold" id="checkoutModalLabel"><i
+                                class="fas fa-receipt mr-2"></i>Checkout Details</h5>
+                        <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <form id="checkoutForm" onsubmit="handleOrderSubmission(event)">
+                            <div class="form-group">
+                                <label for="checkoutName" class="font-weight-bold small">Full Name</label>
+                                <input type="text" class="form-control rounded-pill" id="checkoutName"
+                                    placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkoutPhone" class="font-weight-bold small">Phone Number</label>
+                                <input type="tel" class="form-control rounded-pill" id="checkoutPhone"
+                                    placeholder="Enter 10-digit number" pattern="[0-9]{10}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkoutAddress" class="font-weight-bold small">Delivery Address</label>
+                                <textarea class="form-control" id="checkoutAddress" rows="2"
+                                    style="border-radius: 15px;" placeholder="Flat, Street, Landmark, City"
+                                    required></textarea>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="font-weight-bold small d-block">Payment Method</label>
+                                <div class="custom-control custom-radio custom-control-inline">
+                                    <input type="radio" id="paymentCOD" name="paymentType" class="custom-control-input"
+                                        value="cod" checked onchange="updateCheckoutTotal()">
+                                    <label class="custom-control-label small" for="paymentCOD">Cash on Delivery</label>
+                                </div>
+                                <div class="custom-control custom-radio custom-control-inline">
+                                    <input type="radio" id="paymentOnline" name="paymentType"
+                                        class="custom-control-input" value="online" onchange="updateCheckoutTotal()">
+                                    <label class="custom-control-label small text-success font-weight-bold"
+                                        for="paymentOnline">Online (5% Off)</label>
+                                </div>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label for="promoCodeInput" class="font-weight-bold small">Use coupon code</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control rounded-left-pill" id="promoCodeInput"
+                                        placeholder="use coupon code">
+                                    <div class="input-group-append">
+                                        <button
+                                            class="btn btn-warning rounded-right-pill font-weight-bold text-white px-3"
+                                            type="button" onclick="applyPromoCode()">Apply</button>
+                                    </div>
+                                </div>
+                                <small class="text-success d-none mt-1" id="promoSuccessMessage"></small>
+                                <small class="text-danger d-none mt-1" id="promoErrorMessage"></small>
+                                <div class="mt-2">
+                                    <a class="text-warning-custom small font-weight-bold" data-toggle="collapse"
+                                        href="#couponListCollapse" role="button" aria-expanded="false"
+                                        aria-controls="couponListCollapse"
+                                        style="text-decoration: underline; cursor: pointer;">
+                                        View available coupons
+                                    </a>
+                                    <div class="collapse mt-2" id="couponListCollapse">
+                                        <div class="card card-body p-3 border shadow-sm bg-white"
+                                            style="border-radius: 12px; font-size: 12px; max-height: 12rem; overflow-y: auto;">
+                                            <div
+                                                class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                                                <div class="d-flex flex-column">
+                                                    <span class="font-weight-bold text-dark">FOODIEGOO50</span>
+                                                    <span class="text-muted" style="font-size: 10px;">Flat 50% Off. Max
+                                                        discount: ₹300.</span>
+                                                </div>
+                                                <button type="button"
+                                                    class="btn btn-warning btn-sm font-weight-bold text-white rounded-pill px-3 py-1"
+                                                    onclick="selectCouponCode('FOODIEGOO50')"
+                                                    style="font-size: 10px;">Apply</button>
+                                            </div>
+                                            <div
+                                                class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                                                <div class="d-flex flex-column">
+                                                    <span class="font-weight-bold text-dark">GOLDEN25</span>
+                                                    <span class="text-muted" style="font-size: 10px;">25% Off up to
+                                                        ₹150. Requires min order of ₹150.</span>
+                                                </div>
+                                                <button type="button"
+                                                    class="btn btn-warning btn-sm font-weight-bold text-white rounded-pill px-3 py-1"
+                                                    onclick="selectCouponCode('GOLDEN25')"
+                                                    style="font-size: 10px;">Apply</button>
+                                            </div>
+                                            <div
+                                                class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                                                <div class="d-flex flex-column">
+                                                    <span class="font-weight-bold text-dark">SAVE10</span>
+                                                    <span class="text-muted" style="font-size: 10px;">10% Off. Max
+                                                        discount: ₹100. No min order.</span>
+                                                </div>
+                                                <button type="button"
+                                                    class="btn btn-warning btn-sm font-weight-bold text-white rounded-pill px-3 py-1"
+                                                    onclick="selectCouponCode('SAVE10')"
+                                                    style="font-size: 10px;">Apply</button>
+                                            </div>
+                                            <div
+                                                class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                                                <div class="d-flex flex-column">
+                                                    <span class="font-weight-bold text-dark">FEAST20</span>
+                                                    <span class="text-muted" style="font-size: 10px;">20% Off. Max
+                                                        discount: ₹150. Requires min order of ₹100.</span>
+                                                </div>
+                                                <button type="button"
+                                                    class="btn btn-warning btn-sm font-weight-bold text-white rounded-pill px-3 py-1"
+                                                    onclick="selectCouponCode('FEAST20')"
+                                                    style="font-size: 10px;">Apply</button>
+                                            </div>
+                                            <div
+                                                class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                                                <div class="d-flex flex-column">
+                                                    <span class="font-weight-bold text-dark">DELISH30</span>
+                                                    <span class="text-muted" style="font-size: 10px;">30% Off. Max
+                                                        discount: ₹200. Requires min order of ₹200.</span>
+                                                </div>
+                                                <button type="button"
+                                                    class="btn btn-warning btn-sm font-weight-bold text-white rounded-pill px-3 py-1"
+                                                    onclick="selectCouponCode('DELISH30')"
+                                                    style="font-size: 10px;">Apply</button>
+                                            </div>
+                                            <div
+                                                class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                                                <div class="d-flex flex-column">
+                                                    <span class="font-weight-bold text-dark">SUPER40</span>
+                                                    <span class="text-muted" style="font-size: 10px;">40% Off. Max
+                                                        discount: ₹250. Requires min order of ₹250.</span>
+                                                </div>
+                                                <button type="button"
+                                                    class="btn btn-warning btn-sm font-weight-bold text-white rounded-pill px-3 py-1"
+                                                    onclick="selectCouponCode('SUPER40')"
+                                                    style="font-size: 10px;">Apply</button>
+                                            </div>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="d-flex flex-column">
+                                                    <span class="font-weight-bold text-dark">WELCOME100</span>
+                                                    <span class="text-muted" style="font-size: 10px;">Flat ₹100 Off.
+                                                        Requires min order of ₹300.</span>
+                                                </div>
+                                                <button type="button"
+                                                    class="btn btn-warning btn-sm font-weight-bold text-white rounded-pill px-3 py-1"
+                                                    onclick="selectCouponCode('WELCOME100')"
+                                                    style="font-size: 10px;">Apply</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card bg-light p-3 border-0 mt-3" style="border-radius: 15px;">
+                                <div class="d-flex justify-content-between mb-1 small">
+                                    <span>Cart Value:</span>
+                                    <span id="checkoutSubtotal">₹0</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-1 small text-success"
+                                    id="checkoutOnlineDiscountLine" style="display: none;">
+                                    <span>Payment Discount (5%):</span>
+                                    <span id="checkoutOnlineDiscount">-₹0</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-1 small text-danger font-weight-bold"
+                                    id="checkoutPromoDiscountLine" style="display: none;">
+                                    <span>Voucher Discount:</span>
+                                    <span id="checkoutPromoDiscount">-₹0</span>
+                                </div>
+                                <div class="d-flex justify-content-between font-weight-bold border-top pt-2 mt-1">
+                                    <span>Grand Total:</span>
+                                    <span class="text-warning-custom" id="checkoutGrandTotal"
+                                        style="font-size: 1.15rem;">₹0</span>
+                                </div>
+                            </div>
+
+                            <button type="submit" id="submitOrderBtn"
+                                class="btn btn-warning btn-block rounded-pill font-weight-bold mt-4 py-2 text-white shadow-sm text-uppercase">
+                                Place Order
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Success Confirmation Modal -->
+        <div class="modal fade" id="orderSuccessModal" tabindex="-1" role="dialog"
+            aria-labelledby="orderSuccessModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content text-center border-0 p-4" style="border-radius: 20px;">
+                    <div class="modal-body">
+                        <div class="success-animation mb-4">
+                            <div class="checkmark-circle">
+                                <div class="background"></div>
+                                <div class="checkmark draw"></div>
+                            </div>
+                        </div>
+                        <h3 class="font-weight-bold text-success mb-2">Order Placed!</h3>
+                        <p class="text-muted mb-4 small">Your order has been acknowledged. Preparing and sending tasty
+                            delights to your table!</p>
+                        <div class="card p-3 border-0 bg-light mb-4 text-left small" style="border-radius: 12px;">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Order ID:</span>
+                                <span class="font-weight-bold text-dark" id="successOrderId">#FG-000000</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Delivery Address:</span>
+                                <span class="font-weight-bold text-dark text-right" id="successOrderAddress"
+                                    style="max-width: 180px;">Address</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Expected Delivery:</span>
+                                <span class="font-weight-bold text-warning" id="successOrderTime">30-45 Mins</span>
+                            </div>
+                            <div class="d-flex justify-content-between border-top pt-2">
+                                <span class="font-weight-bold">Amount Paid:</span>
+                                <span class="font-weight-bold text-success" id="successOrderTotal">₹0</span>
+                            </div>
+                        </div>
+                        <button type="button"
+                            class="btn btn-warning btn-block text-white rounded-pill py-2 font-weight-bold"
+                            data-dismiss="modal" onclick="clearCartAndReset()">
+                            Got it, Thanks!
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+        <script src="cart.js"></script>
+</body>
+
+</html>

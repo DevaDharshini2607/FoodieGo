@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment Portal - Foodie Goo</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+        integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
+    <!-- Google Fonts Outfit & Roboto -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #f7f9fc;
+            color: #323f4b;
+            font-family: 'Roboto', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0;
+        }
+
+        .payment-container {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            width: 100%;
+            max-width: 550px;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .portal-header {
+            background: linear-gradient(135deg, #183b56, #0d2436);
+            color: white;
+            padding: 30px 24px;
+            text-align: center;
+            position: relative;
+            border-bottom: 4px solid #d0b200;
+        }
+
+        .portal-header .logo {
+            width: 70px;
+            margin-bottom: 12px;
+        }
+
+        .merchant-title {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .order-meta-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 12px 18px;
+            margin-top: 15px;
+            font-size: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-pills .nav-link {
+            border-radius: 12px;
+            color: #5a7184;
+            font-weight: 600;
+            font-family: 'Outfit';
+            padding: 10px 16px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: #faf7e8 !important;
+            color: #d0b200 !important;
+            border-color: #fae38c;
+        }
+
+        .payment-form-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 24px;
+            background: #fafbfc;
+        }
+
+        .credit-card-preview {
+            background: linear-gradient(135deg, #d0b200, #a58d00);
+            border-radius: 16px;
+            padding: 20px;
+            color: white;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(208, 178, 0, 0.25);
+            margin-bottom: 24px;
+            min-height: 160px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+        }
+
+        .credit-card-preview .card-chip {
+            width: 40px;
+            height: 30px;
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        .card-number-label {
+            font-size: 19px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .card-holder-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-holder-name {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            max-width: 180px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-expiry-preview {
+            font-size: 13px;
+        }
+
+        .form-control-custom {
+            height: 48px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            padding: 10px 16px;
+            font-size: 14.5px;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .form-control-custom:focus {
+            outline: none;
+            border-color: #d0b200;
+            box-shadow: 0 0 0 3px rgba(208, 178, 0, 0.15);
+        }
+
+        .btn-pay-now {
+            height: 52px;
+            background-image: linear-gradient(to right, #d0b200, #a58d00);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            box-shadow: 0 8px 25px rgba(208, 178, 0, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .btn-pay-now:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(208, 178, 0, 0.5);
+            color: white;
+        }
+
+        .btn-pay-now:active {
+            transform: translateY(0);
+        }
+
+        /* Loading Overlay Style */
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .loading-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .spinner-custom {
+            width: 60px;
+            height: 60px;
+            border: 5px solid #faf7e8;
+            border-top: 5px solid #d0b200;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Success Animation styles */
+        .checkmark-circle {
+            width: 80px;
+            height: 80px;
+            position: relative;
+            display: inline-block;
+            vertical-align: top;
+            margin-bottom: 20px;
+        }
+
+        .checkmark-circle .background {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #28a745;
+            position: absolute;
+        }
+
+        .checkmark-circle .checkmark {
+            display: block;
+        }
+
+        .checkmark-circle .checkmark:after {
+            opacity: 1;
+            height: 40px;
+            width: 20px;
+            transform-origin: left top;
+            border-right: 5px solid white;
+            border-top: 5px solid white;
+            content: '';
+            left: 22px;
+            top: 40px;
+            position: absolute;
+            transform: scaleX(-1) rotate(135deg);
+            animation: checkmark 0.8s ease forwards;
+        }
+
+        @keyframes checkmark {
+            0% {
+                height: 0;
+                width: 0;
+                opacity: 1;
+            }
+
+            20% {
+                height: 0;
+                width: 20px;
+                opacity: 1;
+            }
+
+            40% {
+                height: 40px;
+                width: 20px;
+                opacity: 1;
+            }
+
+            100% {
+                height: 40px;
+                width: 20px;
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="payment-container position-relative">
+
+        <!-- Loading & Success Screen Overlay -->
+        <div id="statusOverlay" class="loading-overlay">
+            <!-- Spinner Section -->
+            <div id="spinnerWrapper" class="text-center">
+                <div class="spinner-custom mx-auto mb-3"></div>
+                <h5 class="font-weight-bold" style="color: #183b56;">Processing Transaction...</h5>
+                <p class="text-muted small">Please do not refresh this page or close the window</p>
+            </div>
+            <!-- Success Section -->
+            <div id="successWrapper" class="text-center d-none">
+                <div class="checkmark-circle mx-auto">
+                    <div class="background"></div>
+                    <div class="checkmark"></div>
+                </div>
+                <h3 class="font-weight-bold text-success mb-2">Payment Successful!</h3>
+                <p class="text-secondary px-4">Your transaction has been processed securely. Your order is now confirmed
+                    representing ID <strong id="recieptOrderId" class="text-dark">#FD-000000</strong>.</p>
+                <div class="bg-light p-3 mx-4 rounded-lg text-left small border mb-4">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">Paid to:</span>
+                        <span class="font-weight-bold">Foodie Goo Restaurants</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">Total Amount:</span>
+                        <span id="receiptTotal" class="font-weight-bold text-success">₹0</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Payment status:</span>
+                        <span class="text-success font-weight-bold"><i class="fas fa-check-circle mr-1"></i> SECURE
+                            ONLINE</span>
+                    </div>
+                </div>
+                <button type="button" onclick="completeAndReturnHome()" class="btn btn-pay-now px-4 mb-3">
+                    Go Back to Home
+                </button>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="portal-header">
+            <img src="foodiego-logo.png" alt="Foodie Goo Logo" class="logo">
+            <h2 class="merchant-title">Foodie Goo Payment Gateway</h2>
+            <p class="small text-light mb-0"><i class="fas fa-lock mr-1 icon-secure"></i> 256-Bit SSL Secured Encryption
+                Check</p>
+
+            <div class="order-meta-info">
+                <div>
+                    <span class="d-block text-left text-light small opacity-8">ORDER NUMBER</span>
+                    <strong class="font-weight-bold" id="portalOrderId">#FD-000000</strong>
+                </div>
+                <div class="text-right">
+                    <span class="d-block text-light small opacity-8">AMOUNT PAYABLE</span>
+                    <h3 class="font-weight-bold text-warning mb-0" id="portalAmount">₹0</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Body -->
+        <div class="p-4">
+            <ul class="nav nav-pills nav-fill mb-4" id="paymentTabs" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" id="card-tab" data-toggle="pill" href="#tab-card" role="tab"
+                        aria-selected="true"><i class="fas fa-credit-card mr-2"></i>Card</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="upi-tab" data-toggle="pill" href="#tab-upi" role="tab"
+                        aria-selected="false"><i class="fas fa-mobile-alt mr-2"></i>UPI</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="net-tab" data-toggle="pill" href="#tab-net" role="tab"
+                        aria-selected="false"><i class="fas fa-university mr-2"></i>Net Banking</a>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="paymentTabsContent">
+
+                <!-- Tab: Card -->
+                <div class="tab-pane fade show active" id="tab-card" role="tabpanel">
+                    <div class="credit-card-preview">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="card-chip"></div>
+                                <i class="fab fa-cc-visa fa-2x text-white"></i>
+                            </div>
+                            <div class="card-number-label" id="previewNumber">•••• •••• •••• ••••</div>
+                        </div>
+                        <div class="card-holder-info">
+                            <div>
+                                <div style="font-size: 8px; opacity: 0.8; letter-spacing: 1px;">CARDHOLDER</div>
+                                <div class="card-holder-name" id="previewName">CARDHOLDER NAME</div>
+                            </div>
+                            <div class="text-right">
+                                <div style="font-size: 8px; opacity: 0.8; letter-spacing: 1px;">EXPIRES</div>
+                                <div class="card-expiry-preview" id="previewExpiry">MM/YY</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="cardForm" onsubmit="processPayment(event)">
+                        <div class="form-group mb-3">
+                            <label class="small font-weight-bold text-secondary">CARDHOLDER NAME</label>
+                            <input type="text" id="cardName" class="form-control form-control-custom"
+                                placeholder="As written on card" required oninput="syncCardLabels()">
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="small font-weight-bold text-secondary">CARD NUMBER</label>
+                            <div class="position-relative">
+                                <input type="text" id="cardNumber" class="form-control form-control-custom"
+                                    placeholder="4111 2222 3333 4444" required pattern="\d{16}" maxlength="16"
+                                    oninput="syncCardLabels()">
+                                <i class="fas fa-credit-card position-absolute"
+                                    style="right: 16px; top: 16px; color: #cbd5e1;"></i>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group mb-4">
+                                    <label class="small font-weight-bold text-secondary">VALID THRU</label>
+                                    <input type="text" id="cardExpiry" class="form-control form-control-custom"
+                                        placeholder="MM/YY" required pattern="(0[1-9]|1[0-2])\/\d{2}" maxlength="5"
+                                        oninput="syncCardLabels()">
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group mb-4">
+                                    <label class="small font-weight-bold text-secondary">CVV</label>
+                                    <input type="password" id="cardCvv" class="form-control form-control-custom"
+                                        placeholder="123" required pattern="\d{3}" maxlength="3">
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-pay-now btn-block mt-2" id="cardPayBtn">
+                            PAY NOW
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Tab: UPI -->
+                <div class="tab-pane fade" id="tab-upi" role="tabpanel">
+                    <form id="upiForm" onsubmit="processPayment(event)">
+                        <div class="payment-form-card mb-4 text-center">
+                            <i class="fas fa-qrcode fa-4x mb-3 text-warning-custom"></i>
+                            <h6>Scan QR or Enter Virtual Address</h6>
+                            <p class="text-muted small">Scan this code using any UPI app (GPay, PhonePe, BHIM, Paytm)
+                            </p>
+
+                            <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=200&h=200&q=80"
+                                alt="QR Code Mock" class="rounded border shadow-xs mb-3"
+                                style="width: 130px; height: 130px; object-fit: contain;">
+
+                            <div class="form-group text-left mt-2">
+                                <label class="small font-weight-bold text-secondary d-block text-center">ENTER UPI ID /
+                                    VPA</label>
+                                <input type="text" id="upiVpa" class="form-control form-control-custom text-center"
+                                    placeholder="username@upi" required pattern="[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-pay-now btn-block" id="upiPayBtn">
+                            PAY NOW
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Tab: Net Banking -->
+                <div class="tab-pane fade" id="tab-net" role="tabpanel">
+                    <form id="netForm" onsubmit="processPayment(event)">
+                        <div class="payment-form-card mb-4">
+                            <label class="small font-weight-bold text-secondary">SELECT POPULAR BANK</label>
+                            <div class="row text-center mb-3">
+                                <div class="col-4 mb-2">
+                                    <div class="bank-select-card p-2 border rounded cursor-pointer"
+                                        onclick="selectBank('SBI')" id="bank-SBI"
+                                        style="cursor: pointer; background: white;">
+                                        <i class="fas fa-university text-primary mb-1"></i>
+                                        <div class="small font-weight-bold">SBI</div>
+                                    </div>
+                                </div>
+                                <div class="col-4 mb-2">
+                                    <div class="bank-select-card p-2 border rounded cursor-pointer"
+                                        onclick="selectBank('HDFC')" id="bank-HDFC"
+                                        style="cursor: pointer; background: white;">
+                                        <i class="fas fa-university text-info mb-1"></i>
+                                        <div class="small font-weight-bold">HDFC</div>
+                                    </div>
+                                </div>
+                                <div class="col-4 mb-2">
+                                    <div class="bank-select-card p-2 border rounded cursor-pointer"
+                                        onclick="selectBank('ICICI')" id="bank-ICICI"
+                                        style="cursor: pointer; background: white;">
+                                        <i class="fas fa-university text-danger mb-1"></i>
+                                        <div class="small font-weight-bold">ICICI</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="small font-weight-bold text-secondary">OR SELECT OTHER BANK</label>
+                                <select id="bankList" class="form-control form-control-custom">
+                                    <option value="">-- Choose Bank --</option>
+                                    <option value="AXIS">Axis Bank</option>
+                                    <option value="KOTAK">Kotak Mahindra Bank</option>
+                                    <option value="BOB">Bank of Baroda</option>
+                                    <option value="PNB">Punjab National Bank</option>
+                                    <option value="YES">Yes Bank</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-pay-now btn-block" id="netPayBtn">
+                            PAY NOW
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="index.html" class="text-muted small" style="text-decoration: underline;"><i
+                        class="fas fa-chevron-left mr-1"></i> Cancel & Return to Restaurant</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts: jQuery, Popper.js, Bootstrap -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <script>
+        // Retrieve pending order details on page load
+        let orderDetails = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const rawOrder = localStorage.getItem('pendingOrder');
+            if (rawOrder) {
+                orderDetails = JSON.parse(rawOrder);
+                document.getElementById('portalOrderId').textContent = orderDetails.orderId;
+                document.getElementById('portalAmount').textContent = `₹${orderDetails.finalPaid}`;
+
+                // Update buttons with the total
+                document.getElementById('cardPayBtn').textContent = `PAY ₹${orderDetails.finalPaid}`;
+                document.getElementById('upiPayBtn').textContent = `PAY ₹${orderDetails.finalPaid}`;
+                document.getElementById('netPayBtn').textContent = `PAY ₹${orderDetails.finalPaid}`;
+            } else {
+                // If direct link access, redirect back to index
+                window.location.href = 'index.html';
+            }
+        });
+
+        // Sync inputs with virtual credit card illustration
+        function syncCardLabels() {
+            const nameInput = document.getElementById('cardName').value;
+            const numberInput = document.getElementById('cardNumber').value;
+            const expiryInput = document.getElementById('cardExpiry').value;
+
+            const previewName = document.getElementById('previewName');
+            const previewNumber = document.getElementById('previewNumber');
+            const previewExpiry = document.getElementById('previewExpiry');
+
+            previewName.textContent = nameInput.trim() ? nameInput.toUpperCase() : "CARDHOLDER NAME";
+
+            if (numberInput) {
+                // Format card number with spaces for visa look
+                let formattedNum = numberInput.replace(/\s+/g, '');
+                let parts = [];
+                for (let i = 0; i < formattedNum.length; i += 4) {
+                    parts.push(formattedNum.substring(i, i + 4));
+                }
+                previewNumber.textContent = parts.join(' ');
+            } else {
+                previewNumber.textContent = "•••• •••• •••• ••••";
+            }
+
+            previewExpiry.textContent = expiryInput.trim() ? expiryInput : "MM/YY";
+        }
+
+        // Netbanking popular bank select card styling
+        let selectedBankId = null;
+        function selectBank(bankCode) {
+            if (selectedBankId) {
+                document.getElementById('bank-' + selectedBankId).style.borderColor = '#e2e8f0';
+                document.getElementById('bank-' + selectedBankId).style.background = 'white';
+            }
+            selectedBankId = bankCode;
+            document.getElementById('bank-' + bankCode).style.borderColor = '#d0b200';
+            document.getElementById('bank-' + bankCode).style.background = '#faf7e8';
+            document.getElementById('bankList').value = bankCode;
+        }
+
+        // Processing simulator
+        function processPayment(event) {
+            event.preventDefault();
+
+            // show status overlay
+            const overlay = document.getElementById('statusOverlay');
+            overlay.classList.add('active');
+
+            // wait 2 seconds to simulate communication with server
+            setTimeout(() => {
+                // Hide spinner section, display success section
+                document.getElementById('spinnerWrapper').classList.add('d-none');
+
+                if (orderDetails) {
+                    document.getElementById('recieptOrderId').textContent = orderDetails.orderId;
+                    document.getElementById('receiptTotal').textContent = `₹${orderDetails.finalPaid}`;
+                }
+                document.getElementById('successWrapper').classList.remove('d-none');
+
+                // Clear the main cart details from localStorage to reset shopping bag state
+                localStorage.removeItem('foodigoCart');
+                // Set order confirmation details in local storage, so when we return home it can trigger confirmation modal/toast
+                localStorage.setItem('lastCompletedOrder', JSON.stringify(orderDetails));
+            }, 2500);
+        }
+
+        // Return Home action
+        function completeAndReturnHome() {
+            localStorage.removeItem('pendingOrder');
+            window.location.href = 'index.html?ref=paymentSuccess';
+        }
+    </script>
+</body>
+
+</html>

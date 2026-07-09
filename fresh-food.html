@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Food - Foodie Goo</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+        integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="design.css">
+    <style>
+        body {
+            background-color: #f9fbfe;
+            color: #323f4b;
+            font-family: 'Roboto', sans-serif;
+            padding-top: 0 !important;
+        }
+
+        .details-hero {
+            background: linear-gradient(135deg, rgba(24, 59, 86, 0.95), rgba(13, 36, 54, 0.95)),
+                url('https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            border-bottom: 4px solid #d0b200;
+        }
+
+        .back-link {
+            color: #d0b200;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #a58d00;
+            text-decoration: none;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 20px;
+            border: 1px solid #e5eaf4;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Hero Header -->
+    <div class="details-hero text-center">
+        <div class="container">
+            <a href="index.html" class="back-link mb-4 d-inline-block">
+                <i class="fas fa-arrow-left mr-2"></i> Back to Home
+            </a>
+            <h1 class="display-4 font-weight-bold" style="font-family: 'Outfit';">100% Fresh & Organic Food</h1>
+            <p class="lead text-light max-w-600 mx-auto">Tree to plate: discover our clean partners, farm alliances, and
+                quality standards.</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-12 col-lg-7 mb-4">
+                <div class="content-card p-4 p-md-5 h-100">
+                    <h2 class="font-weight-bold mb-4" style="color: #183b56;">Pure Products, Pure Flavors</h2>
+                    <p class="text-secondary leading-relaxed">
+                        We prioritize organic sourcing above all else. Every serving of fresh-cut greens, tender
+                        vegetables, and primary fruits loaded on our salads is harvested directly from local,
+                        sustainable greenhouses and partner farms.
+                    </p>
+                    <p class="text-secondary leading-relaxed">
+                        We never use freezing practices or synthetic chemical preservatives to extend shelf life. Our
+                        ingredients undergo rigorous selection and double-washing protocols in pure, filtered water
+                        before entering our prep stations, ensuring health and flavor are kept natural.
+                    </p>
+
+                    <h4 class="font-weight-bold mt-4 mb-3" style="color: #183b56;">Our Farming Philosophy:</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-3 d-flex align-items-start">
+                            <i class="fas fa-seedling text-success mr-3 mt-1"></i>
+                            <span><strong>Zero Preservatives:</strong> Raw foods are processed naturally without
+                                dangerous sprays, dyes, or artificial storage gases.</span>
+                        </li>
+                        <li class="mb-3 d-flex align-items-start">
+                            <i class="fas fa-leaf text-success mr-3 mt-1"></i>
+                            <span><strong>Sustainable Greenhouse Alliance:</strong> We practice vertical crop alliances
+                                ensuring lower carbon footprints and higher seasonal nutrient counts.</span>
+                        </li>
+                        <li class="mb-3 d-flex align-items-start">
+                            <i class="fas fa-apple-alt text-success mr-3 mt-1"></i>
+                            <span><strong>Nutrient Preservation:</strong> Daily stock restocking means ingredients are
+                                prepared within 24 hours of farm harvest.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-5 mb-4">
+                <div class="row">
+                    <div class="col-12 mb-4">
+                        <div class="content-card p-4 text-center">
+                            <i class="fas fa-hands-helping feature-icon"></i>
+                            <h4 class="font-weight-bold" style="color: #183b56;">Fair Trade Sourcing</h4>
+                            <p class="text-muted small">We buy crops directly from local farmers at fair prices, helping
+                                boost regional farming communities.</p>
+                        </div>
+                    </div>
+                    <div class="col-12 mb-4">
+                        <div class="content-card p-4 text-center">
+                            <i class="fas fa-clipboard-check feature-icon"></i>
+                            <h4 class="font-weight-bold" style="color: #183b56;">ISO-Certified Safety</h4>
+                            <p class="text-muted small">Our kitchen facilities maintain complete ISO 22000 quality
+                                checks to safeguard client safety.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-section pt-4 pb-4 text-center text-white" style="background-color: #0d2436;">
+        <p class="mb-0 small text-muted">&copy; 2026 Foodie Goo. Fresh Organic Food Division. All Rights Reserved.</p>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>
