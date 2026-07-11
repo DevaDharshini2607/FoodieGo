@@ -32,9 +32,11 @@ html {
 
 .banner-section-bg-container {
     background-image: linear-gradient(to right, rgba(13, 36, 54, 0.85), rgba(0, 0, 0, 0.4)), url("https://images.unsplash.com/photo-1543353071-10c8ba85a904?auto=format&fit=crop&w=1600&q=80");
-    height: 100vh;
+    height: 60vh;
+    min-height: 420px;
     background-size: cover;
     background-position: center;
+    padding-top: 100px;
 }
 
 .banner-heading {
@@ -206,7 +208,9 @@ html {
 }
 
 .healthy-food-section-img {
-    width: 270px;
+    width: 100%;
+    max-width: 270px;
+    height: auto;
 }
 
 .healthy-food-section-heading {
@@ -227,7 +231,9 @@ html {
 }
 
 .delivery-and-payment-section-img {
-    width: 270px;
+    width: 100%;
+    max-width: 270px;
+    height: auto;
 }
 
 .delivery-and-payment-section-heading {
@@ -267,7 +273,9 @@ html {
 }
 
 .thanking-customers-section-img {
-    width: 270px;
+    width: 100%;
+    max-width: 270px;
+    height: auto;
     margin-bottom: 20px;
 }
 
@@ -703,5 +711,229 @@ html {
 
     100% {
         transform: translateX(-50%);
+    }
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN SYSTEM (MOBILE, TABLET, DESKTOP)
+   ========================================== */
+
+/* Mobile view adjustments (max-width: 576px) */
+@media (max-width: 576px) {
+
+    /* Brand logo height & width */
+    .food-munch-logo {
+        width: 65px;
+        height: 55px;
+        transition: all 0.3s ease;
+    }
+
+    /* Scroll padding on mobile for correct headers offset */
+    html {
+        scroll-padding-top: 100px;
+    }
+
+    /* Banner adjustments */
+    .banner-section-bg-container {
+        padding-top: 80px;
+        /* offset the fixed header on mobile */
+    }
+
+    .banner-heading {
+        font-size: 30px;
+        line-height: 1.35;
+    }
+
+    .banner-caption {
+        font-size: 16px;
+        margin-bottom: 20px !important;
+    }
+
+    /* Floating Cart Button */
+    .floating-cart-btn {
+        width: 55px;
+        height: 55px;
+        bottom: 20px;
+        right: 20px;
+        border-width: 2px;
+    }
+
+    .floating-cart-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .cart-count-badge {
+        font-size: 11px;
+        padding: 3px 6px;
+        top: -3px;
+        right: -3px;
+    }
+
+    /* Follow Us Icons */
+    .follow-us-icon-container {
+        width: 60px;
+        height: 60px;
+        margin: 8px;
+    }
+
+    .follow-us-icon-container img {
+        width: 28px !important;
+        height: 28px !important;
+    }
+
+    /* Detail Pages (best-offers, food-service, fresh-food) */
+    .details-hero {
+        padding: 50px 0 !important;
+    }
+
+    .details-hero h1 {
+        font-size: 2.1rem !important;
+    }
+
+    .details-hero p.lead {
+        font-size: 0.95rem !important;
+    }
+
+    /* Category grid item details */
+    .menu-detail-card img {
+        height: 120px !important;
+    }
+
+    .menu-detail-item-title {
+        font-size: 14px;
+    }
+
+    .menu-detail-item-desc {
+        font-size: 11px;
+        min-height: 38px;
+    }
+
+    /* Margin adjustments for sections */
+    .wcu-section,
+    .explore-menu-section,
+    .healthy-food-section,
+    .delivery-and-payment-section,
+    .thanking-customers-section,
+    .follow-us-section {
+        padding-top: 40px !important;
+        padding-bottom: 40px !important;
+    }
+
+    /* Adjusting card image height on small screens */
+    .menu-item-image {
+        height: 160px;
+    }
+}
+
+/* Tablet view adjustments (577px to 991px) */
+@media (min-width: 577px) and (max-width: 991px) {
+    .food-munch-logo {
+        width: 75px;
+        height: 65px;
+    }
+
+    /* Scroll padding on tablet */
+    html {
+        scroll-padding-top: 110px;
+    }
+
+    /* Banner adjustments */
+    .banner-section-bg-container {
+        padding-top: 100px;
+    }
+
+    .banner-heading {
+        font-size: 38px;
+    }
+
+    .banner-caption {
+        font-size: 20px;
+    }
+
+    /* Follow Us Icons */
+    .follow-us-icon-container {
+        width: 70px;
+        height: 70px;
+        margin: 12px;
+    }
+
+    .follow-us-icon-container img {
+        width: 32px !important;
+        height: 32px !important;
+    }
+
+    /* Detail Pages padding */
+    .details-hero {
+        padding: 60px 0 !important;
+    }
+
+    .details-hero h1 {
+        font-size: 2.6rem !important;
+    }
+}
+
+/* Desktop and Large Screens (min-width: 992px) */
+@media (min-width: 992px) {
+
+    /* Ensure content padding and sizes match larger layouts */
+    .banner-heading {
+        font-size: 55px;
+        /* Premium larger desktop font */
+    }
+
+    .banner-caption {
+        font-size: 24px;
+    }
+
+    .wcu-section-heading,
+    .menu-section-heading,
+    .healthy-food-section-heading,
+    .delivery-and-payment-section-heading,
+    .thanking-customers-section-heading,
+    .follow-us-section-heading {
+        font-size: 36px;
+        /* slightly larger and cleaner on desktop */
+    }
+}
+
+/* Generic Sizing rules for images to maintain scaling structure */
+.healthy-food-section-img,
+.delivery-and-payment-section-img,
+.thanking-customers-section-img {
+    width: 100%;
+    max-width: 270px;
+    height: auto;
+    object-fit: contain;
+    display: inline-block;
+    transition: transform 0.4s ease;
+}
+
+.healthy-food-section-img:hover,
+.delivery-and-payment-section-img:hover {
+    transform: scale(1.03);
+}
+
+@media (min-width: 768px) {
+    .healthy-food-section-img {
+        max-width: 420px;
+    }
+
+    .delivery-and-payment-section-img {
+        max-width: 420px;
+    }
+
+    .thanking-customers-section-img {
+        max-width: 340px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .healthy-food-section-img {
+        max-width: 480px;
+    }
+
+    .delivery-and-payment-section-img {
+        max-width: 480px;
     }
 }
