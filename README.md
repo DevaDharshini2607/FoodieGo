@@ -1,6 +1,6 @@
-# Foodie Goo - Premium On-Demand Restaurant & Food Delivery Platform
+# Foodie Go - Premium On-Demand Restaurant & Food Delivery Platform
 
-**Foodie Goo** is a modern, responsive, and visually striking food ordering and delivery website that delivers a premium dining booking experience. Designed from the ground up to delight gourmet lovers, Foodie Goo offers a fully interactive menu, integrated promotional systems, and a mock secure payment gateway workflow.
+**Foodie Go** is a modern, responsive, and visually striking food ordering and delivery website that delivers a premium dining booking experience. Designed from the ground up to delight gourmet lovers, Foodie Go offers a fully interactive menu, integrated promotional systems, and a mock secure payment gateway workflow.
 
 ---
 
@@ -10,7 +10,7 @@
 *   **Dynamic Cart Drawer & Counter:** Standalone, sliding cart tray displaying quantity-based orders with real-time price updates and persistent local storage caching.
 *   **Universal Coupon & Voucher Engine:** 
     *   **Promotional Marquee Banner:** Infinite-scrolling marquee bar showing live active coupon codes.
-    *   **Collapsible Coupons Directory:** Browse and apply active discount vouchers (`WELCOME100`, `FOODIEGOO50`, `SAVE10`, etc.) instantly within the checkout view.
+    *   **Collapsible Coupons Directory:** Browse and apply active discount vouchers (`WELCOME100`, `FOODIEGO50`, `SAVE10`, etc.) instantly within the checkout view.
 *   **Adaptive Billing & Checkout Form:** Auto-updates labels and checkout button text based on payment selection (e.g., swapping to **"Pay Now"** for online transactions).
 *   **Secure Payment Portal Simulator:** Fully immersive checkout checkout experience (supporting Credit Cards, UPI virtual addresses, and Net Banking popular portals) completing with rich authentication loading overlays.
 *   **Confetti Celebration:** Party-popper visual confetti shower that fires upon successful order placement, enhancing client satisfaction.

@@ -937,3 +937,79 @@ html {
         max-width: 480px;
     }
 }
+
+/* ==========================================
+   LOGIN MODAL & USER STATUS STYLING
+   ========================================== */
+.skip-login-btn-top {
+    font-size: 26px;
+    padding: 0;
+    margin: -10px -10px 0 0;
+    color: #7b8794;
+    background: transparent;
+    border: none;
+    line-height: 1;
+}
+
+#navUserStatus {
+    display: inline-flex;
+    align-items: center;
+}
+
+.user-badge {
+    background-color: #faf7e8;
+    color: #183b56;
+    border: 1.5px solid #fae38c;
+    border-radius: 50px;
+    padding: 5px 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 6px rgba(208, 178, 0, 0.05);
+}
+
+.user-badge i {
+    color: #d0b200;
+}
+
+.logout-btn-link {
+    color: #ff3b30 !important;
+    text-decoration: underline !important;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-left: 10px;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.logout-btn-link:hover {
+    color: #e03131 !important;
+    text-decoration: none !important;
+}
+
+#loginOTP:focus {
+    border-color: #d0b200;
+    box-shadow: 0 0 0 3px rgba(208, 178, 0, 0.15);
+}
+
+#simulatedCodeAlert {
+    animation: pulseSimulatedAlert 2s infiniteKeyframe ease;
+}
+
+@keyframes pulseSimulatedAlert {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}

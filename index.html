@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FoodieGoo - Tasty & Healthy Food Anytime</title>
+    <title>FoodieGo - Tasty & Healthy Food Anytime</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
         integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
     <link rel="stylesheet" href="design.css" />
@@ -39,13 +39,20 @@
                     <a class="nav-link" href="#exploreMenuSection" id="navItem2">Explore Menu</a>
                     <a class="nav-link" href="#deliveryPaymentSection" id="navItem3">Delivery & Payment</a>
                     <a class="nav-link" href="#followUsSection" id="navItem4">Follow Us</a>
+                    <!-- User Account / Logged-in status -->
+                    <div id="navUserStatus" class="nav-item ml-lg-3 mt-2 mt-lg-0">
+                        <button class="btn btn-warning btn-sm font-weight-bold text-white rounded-pill px-3"
+                            onclick="showLoginModal(true)">
+                            <i class="fas fa-sign-in-alt mr-1"></i>Login
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
         <div class="promo-marquee-container">
             <div class="promo-marquee-track">
                 <span class="marquee-item"><i class="fas fa-bullhorn text-warning mr-1"></i> Use code <strong
-                        class="code-badge">FOODIEGOO50</strong> for 50% OFF!</span>
+                        class="code-badge">FOODIEGO50</strong> for 50% OFF!</span>
                 <span class="marquee-item"><i class="fas fa-star text-warning mr-1"></i> Use code <strong
                         class="code-badge">SAVE10</strong> for 10% OFF!</span>
                 <span class="marquee-item"><i class="fas fa-fire text-warning mr-1"></i> Use code <strong
@@ -61,7 +68,7 @@
 
                 <!-- Repeated for seamless loop -->
                 <span class="marquee-item"><i class="fas fa-bullhorn text-warning mr-1"></i> Use code <strong
-                        class="code-badge">FOODIEGOO50</strong> for 50% OFF!</span>
+                        class="code-badge">FOODIEGO50</strong> for 50% OFF!</span>
                 <span class="marquee-item"><i class="fas fa-star text-warning mr-1"></i> Use code <strong
                         class="code-badge">SAVE10</strong> for 10% OFF!</span>
                 <span class="marquee-item"><i class="fas fa-fire text-warning mr-1"></i> Use code <strong
@@ -609,13 +616,13 @@
                                             <div
                                                 class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
                                                 <div class="d-flex flex-column">
-                                                    <span class="font-weight-bold text-dark">FOODIEGOO50</span>
+                                                    <span class="font-weight-bold text-dark">FOODIEGO50</span>
                                                     <span class="text-muted" style="font-size: 10px;">Flat 50% Off. Max
                                                         discount: ₹300.</span>
                                                 </div>
                                                 <button type="button"
                                                     class="btn btn-warning btn-sm font-weight-bold text-white rounded-pill px-3 py-1"
-                                                    onclick="selectCouponCode('FOODIEGOO50')"
+                                                    onclick="selectCouponCode('FOODIEGO50')"
                                                     style="font-size: 10px;">Apply</button>
                                             </div>
                                             <div
@@ -764,6 +771,171 @@
                             class="btn btn-warning btn-block text-white rounded-pill py-2 font-weight-bold"
                             data-dismiss="modal" onclick="clearCartAndReset()">
                             Got it, Thanks!
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Simulated Login / Sign Up Modal -->
+        <div class="modal fade" id="loginModal" tabindex="-1" role="dialog" aria-labelledby="loginModalLabel"
+            aria-hidden="true" data-backdrop="static" data-keyboard="false">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content border-0 shadow" style="border-radius: 20px;">
+                    <div
+                        class="modal-header border-0 pb-0 pt-4 px-4 bg-light d-flex justify-content-between align-items-center">
+                        <h5 class="modal-title font-weight-bold text-dark" id="loginModalLabel">
+                            <i class="fas fa-user-circle mr-2 text-warning"></i>Welcome to FoodieGo
+                        </h5>
+                        <button type="button" class="close skip-login-btn-top" id="loginModalCloseBtn"
+                            data-dismiss="modal" aria-label="Close" onclick="skipLogin()">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+
+                    <!-- Modal Navigation Tabs -->
+                    <div class="px-4 pt-3 bg-light">
+                        <ul class="nav nav-pills nav-fill bg-white p-1" id="loginTabs"
+                            style="border-radius: 50px; border: 1px solid #ced4da;">
+                            <li class="nav-item">
+                                <a class="nav-link active py-2 font-weight-bold" id="tab-login"
+                                    href="javascript:void(0)" onclick="toggleLoginView('login')"
+                                    style="border-radius: 50px; font-size: 13px;">Login</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link py-2 font-weight-bold" id="tab-signup" href="javascript:void(0)"
+                                    onclick="toggleLoginView('signup')"
+                                    style="border-radius: 50px; font-size: 13px;">Sign Up</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="modal-body p-4 bg-light">
+                        <!-- Alert messages -->
+                        <div id="loginAlert" class="alert alert-danger d-none py-2 px-3 small border-0 text-center mb-3"
+                            style="border-radius: 12px;"></div>
+                        <div id="loginSuccessAlert"
+                            class="alert alert-success d-none py-2 px-3 small border-0 text-center mb-3"
+                            style="border-radius: 12px;"></div>
+
+                        <!-- Login Form -->
+                        <form id="authLoginForm" onsubmit="handleLoginSubmit(event)">
+                            <div class="form-group mb-3">
+                                <label for="loginUsername" class="font-weight-bold small">Username (Email or
+                                    Phone)</label>
+                                <input type="text" class="form-control rounded-pill pl-3" id="loginUsername"
+                                    placeholder="e.g. name@email.com or 10-digit number" required>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label for="loginPassword" class="font-weight-bold small">Password</label>
+                                <input type="password" class="form-control rounded-pill pl-3" id="loginPassword"
+                                    placeholder="••••••••" required>
+                            </div>
+                            <button type="submit"
+                                class="btn btn-warning btn-block rounded-pill font-weight-bold mt-4 py-2 text-white shadow-sm text-uppercase">
+                                Log In
+                            </button>
+                        </form>
+
+                        <!-- Sign Up Form (hidden by default) -->
+                        <form id="authSignupForm" onsubmit="handleSignupSubmit(event)" style="display: none;">
+                            <div class="form-group mb-2">
+                                <label for="signupName" class="font-weight-bold small">Full Name</label>
+                                <input type="text" class="form-control rounded-pill pl-3" id="signupName"
+                                    placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group mb-2">
+                                <label for="signupUsername" class="font-weight-bold small">Username (Email or
+                                    Phone)</label>
+                                <input type="text" class="form-control rounded-pill pl-3" id="signupUsername"
+                                    placeholder="Enter email address or phone number" required>
+                            </div>
+                            <div class="form-group mb-2">
+                                <label for="signupPassword" class="font-weight-bold small">Password</label>
+                                <input type="password" class="form-control rounded-pill pl-3" id="signupPassword"
+                                    placeholder="Minimum 6 characters" minlength="6" required>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label for="signupConfirmPassword" class="font-weight-bold small">Confirm
+                                    Password</label>
+                                <input type="password" class="form-control rounded-pill pl-3" id="signupConfirmPassword"
+                                    placeholder="Re-enter password" minlength="6" required>
+                            </div>
+                            <button type="submit"
+                                class="btn btn-warning btn-block rounded-pill font-weight-bold mt-4 py-2 text-white shadow-sm text-uppercase">
+                                Register & Sign Up
+                            </button>
+                        </form>
+
+                        <div class="text-center mt-3" id="skipLoginContainer">
+                            <a href="javascript:void(0)" class="text-decoration-none text-muted small font-weight-bold"
+                                onclick="skipLogin()">Skip for now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Details Modal -->
+        <div class="modal fade" id="profileModal" tabindex="-1" role="dialog" aria-labelledby="profileModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content border-0 shadow" style="border-radius: 20px;">
+                    <div
+                        class="modal-header border-0 pb-0 pt-4 px-4 bg-light d-flex justify-content-between align-items-center">
+                        <h5 class="modal-title font-weight-bold text-dark" id="profileModalLabel">
+                            <i class="fas fa-id-card mr-2 text-warning"></i>My Profile
+                        </h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"
+                            style="font-size: 24px; outline: none;">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body p-4 bg-light">
+                        <div class="text-center mb-4">
+                            <div class="d-inline-flex align-items-center justify-content-center bg-white shadow-sm rounded-circle mb-2"
+                                style="width: 70px; height: 70px; border: 2px solid #fae38c;">
+                                <i class="fas fa-user text-warning" style="font-size: 2rem;"></i>
+                            </div>
+                            <h6 class="font-weight-bold text-dark mb-0" id="profileDisplayName">User Name</h6>
+                            <small class="text-muted" id="profileDisplayUsername">username@example.com</small>
+                        </div>
+
+                        <form id="profileEditForm" onsubmit="saveProfileDetails(event)">
+                            <div class="form-group mb-3">
+                                <label for="profileInputName" class="font-weight-bold small">Full Name</label>
+                                <input type="text" class="form-control rounded-pill pl-3" id="profileInputName"
+                                    required>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="font-weight-bold small">Username (Read-Only)</label>
+                                <input type="text" class="form-control rounded-pill pl-3 bg-white text-muted"
+                                    id="profileInputUsername" readonly disabled>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label for="profileInputAddress" class="font-weight-bold small">Default Delivery
+                                    Address</label>
+                                <textarea class="form-control pl-3" id="profileInputAddress" rows="3"
+                                    placeholder="Enter default street, building, apartment, city"
+                                    style="border-radius: 15px;"></textarea>
+                            </div>
+
+                            <div id="profileAlert"
+                                class="alert alert-success d-none py-2 px-3 small border-0 text-center mb-3"
+                                style="border-radius: 12px;"></div>
+
+                            <button type="submit"
+                                class="btn btn-warning btn-block rounded-pill font-weight-bold py-2 text-white shadow-sm text-uppercase">
+                                Save Profile Changes
+                            </button>
+                        </form>
+
+                        <hr class="my-4">
+
+                        <button type="button"
+                            class="btn btn-outline-danger btn-block rounded-pill font-weight-bold py-2 text-uppercase mb-2"
+                            onclick="handleProfileLogout()">
+                            <i class="fas fa-sign-out-alt mr-1"></i> Log Out
                         </button>
                     </div>
                 </div>

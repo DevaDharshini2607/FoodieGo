@@ -77,12 +77,15 @@ const menuCategories = {
     }
 };
 
-// Global Shopping Cart State
+// Global Shopping Cart State and Login Variables
 let cart = [];
 let activeDiscount = { code: "", type: "", value: 0, minCart: 0, maxLimit: Infinity, desc: "" };
+let generatedOTP = null;
+let loginSuccessCallback = null;
 
 // Initialize page events
 window.addEventListener('DOMContentLoaded', () => {
+    // Parse cart
     const savedCart = localStorage.getItem('foodigoCart');
     if (savedCart) {
         try {
@@ -92,7 +95,336 @@ window.addEventListener('DOMContentLoaded', () => {
             console.error("Failed to parse cart localstorage", e);
         }
     }
+
+    // Check if user is logged in
+    const user = localStorage.getItem('currentUser');
+    if (!user) {
+        // Show login modal but allow skipping
+        setTimeout(() => {
+            showLoginModal(true);
+        }, 800); // Small delay for nice visual page load feel
+    } else {
+        updateNavbarLoggedInUser();
+    }
 });
+
+// Show login modal with options
+function showLoginModal(allowSkip = true, callback = null) {
+    loginSuccessCallback = callback;
+
+    // Reset forms and validation alerts
+    const loginForm = document.getElementById('authLoginForm');
+    const signupForm = document.getElementById('authSignupForm');
+    if (loginForm) loginForm.reset();
+    if (signupForm) signupForm.reset();
+
+    const alertDiv = document.getElementById('loginAlert');
+    if (alertDiv) alertDiv.classList.add('d-none');
+    const successDiv = document.getElementById('loginSuccessAlert');
+    if (successDiv) successDiv.classList.add('d-none');
+
+    // Default view: Login
+    toggleLoginView('login');
+
+    const closeBtn = document.getElementById('loginModalCloseBtn');
+    const skipContainer = document.getElementById('skipLoginContainer');
+
+    if (allowSkip) {
+        if (closeBtn) closeBtn.style.setProperty('display', 'block', 'important');
+        if (skipContainer) skipContainer.style.display = 'block';
+
+        document.getElementById('loginModalLabel').innerHTML = '<i class="fas fa-user-circle mr-2 text-warning"></i>Welcome to FoodieGo';
+    } else {
+        if (closeBtn) closeBtn.style.setProperty('display', 'none', 'important');
+        if (skipContainer) skipContainer.style.display = 'none';
+
+        document.getElementById('loginModalLabel').innerHTML = '<i class="fas fa-lock mr-2 text-warning"></i>Login Required';
+    }
+
+    $('#loginModal').modal('show');
+}
+
+// Skip Login
+function skipLogin() {
+    $('#loginModal').modal('hide');
+    loginSuccessCallback = null;
+}
+
+// Toggle between Login & Sign Up tabs
+function toggleLoginView(view) {
+    const loginForm = document.getElementById('authLoginForm');
+    const signupForm = document.getElementById('authSignupForm');
+    const tabLogin = document.getElementById('tab-login');
+    const tabSignup = document.getElementById('tab-signup');
+
+    // Clear alerts
+    const alertDiv = document.getElementById('loginAlert');
+    if (alertDiv) alertDiv.classList.add('d-none');
+    const successDiv = document.getElementById('loginSuccessAlert');
+    if (successDiv) successDiv.classList.add('d-none');
+
+    if (view === 'login') {
+        if (loginForm) loginForm.style.display = 'block';
+        if (signupForm) signupForm.style.display = 'none';
+        if (tabLogin) tabLogin.classList.add('active');
+        if (tabSignup) tabSignup.classList.remove('active');
+    } else {
+        if (loginForm) loginForm.style.display = 'none';
+        if (signupForm) signupForm.style.display = 'block';
+        if (tabLogin) tabLogin.classList.remove('active');
+        if (tabSignup) tabSignup.classList.add('active');
+    }
+}
+
+// Handle User Signup
+function handleSignupSubmit(event) {
+    event.preventDefault();
+    const name = document.getElementById('signupName').value.trim();
+    const username = document.getElementById('signupUsername').value.trim();
+    const password = document.getElementById('signupPassword').value;
+    const confirmPassword = document.getElementById('signupConfirmPassword').value;
+
+    const alertDiv = document.getElementById('loginAlert');
+    const successDiv = document.getElementById('loginSuccessAlert');
+
+    if (alertDiv) alertDiv.classList.add('d-none');
+    if (successDiv) successDiv.classList.add('d-none');
+
+    // Validate passwords match
+    if (password !== confirmPassword) {
+        if (alertDiv) {
+            alertDiv.textContent = "Passwords do not match!";
+            alertDiv.classList.remove('d-none');
+        }
+        return;
+    }
+
+    // Retrieve users list database from LocalStorage
+    let db = [];
+    const savedDb = localStorage.getItem('users_database');
+    if (savedDb) {
+        try {
+            db = JSON.parse(savedDb);
+        } catch (e) {
+            db = [];
+        }
+    }
+
+    // Check if user already exists
+    const exists = db.some(u => u.username.toLowerCase() === username.toLowerCase());
+    if (exists) {
+        if (alertDiv) {
+            alertDiv.textContent = "Username is already registered! Please log in.";
+            alertDiv.classList.remove('d-none');
+        }
+        return;
+    }
+
+    // Save new user in local database
+    db.push({ name, username, password, address: "" });
+    localStorage.setItem('users_database', JSON.stringify(db));
+
+    // Show success and switch to login tab
+    if (successDiv) {
+        successDiv.textContent = "Signup successful! Enter password to log in.";
+        successDiv.classList.remove('d-none');
+    }
+
+    document.getElementById('authSignupForm').reset();
+    toggleLoginView('login');
+    document.getElementById('loginUsername').value = username;
+}
+
+// Handle User Login
+function handleLoginSubmit(event) {
+    event.preventDefault();
+    const username = document.getElementById('loginUsername').value.trim();
+    const password = document.getElementById('loginPassword').value;
+
+    const alertDiv = document.getElementById('loginAlert');
+    const successDiv = document.getElementById('loginSuccessAlert');
+
+    if (alertDiv) alertDiv.classList.add('d-none');
+    if (successDiv) successDiv.classList.add('d-none');
+
+    // Retrieve users list index
+    let db = [];
+    const savedDb = localStorage.getItem('users_database');
+    if (savedDb) {
+        try {
+            db = JSON.parse(savedDb);
+        } catch (e) {
+            db = [];
+        }
+    }
+
+    // Authenticate credentials against database records
+    const matchedUser = db.find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
+    if (matchedUser) {
+        // Save current session
+        const currentUser = { name: matchedUser.name, contact: matchedUser.username };
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+        updateNavbarLoggedInUser();
+
+        if (successDiv) {
+            successDiv.textContent = `Welcome back, ${matchedUser.name}! Logging you in...`;
+            successDiv.classList.remove('d-none');
+        }
+
+        setTimeout(() => {
+            $('#loginModal').modal('hide');
+            // Execute checkout callback if set
+            if (loginSuccessCallback) {
+                const callback = loginSuccessCallback;
+                loginSuccessCallback = null;
+                callback();
+            }
+        }, 800);
+    } else {
+        if (alertDiv) {
+            alertDiv.textContent = "Invalid username or password!";
+            alertDiv.classList.remove('d-none');
+        }
+    }
+}
+
+// Update navbar username / profile status
+function updateNavbarLoggedInUser() {
+    const userJson = localStorage.getItem('currentUser');
+    const container = document.getElementById('navUserStatus');
+    if (!container) return;
+
+    if (userJson) {
+        const user = JSON.parse(userJson);
+        const firstName = user.name.split(' ')[0];
+
+        container.innerHTML = `
+            <div class="user-badge cursor-pointer" onclick="openProfileModal()" title="View Profile" style="cursor: pointer;">
+                <i class="fas fa-user-circle mr-1"></i> Hi, ${firstName}
+            </div>
+        `;
+    } else {
+        container.innerHTML = `
+            <button class="btn btn-warning btn-sm font-weight-bold text-white rounded-pill px-3" onclick="showLoginModal(true)">
+                <i class="fas fa-sign-in-alt mr-1"></i>Login
+            </button>
+        `;
+    }
+}
+
+// Log out user session
+function handleLogout() {
+    localStorage.removeItem('currentUser');
+    updateNavbarLoggedInUser();
+
+    // Reset checkout form fields
+    const checkoutName = document.getElementById('checkoutName');
+    const checkoutPhone = document.getElementById('checkoutPhone');
+    const checkoutAddress = document.getElementById('checkoutAddress');
+    if (checkoutName) checkoutName.value = "";
+    if (checkoutPhone) checkoutPhone.value = "";
+    if (checkoutAddress) checkoutAddress.value = "";
+}
+
+// Open profile information modal
+function openProfileModal() {
+    const userJson = localStorage.getItem('currentUser');
+    if (!userJson) return;
+
+    const user = JSON.parse(userJson);
+
+    // Find matched record in local users database
+    let db = [];
+    const savedDb = localStorage.getItem('users_database');
+    let userAddress = "";
+
+    if (savedDb) {
+        try {
+            db = JSON.parse(savedDb);
+            const fullRecord = db.find(u => u.username.toLowerCase() === user.contact.toLowerCase());
+            if (fullRecord) {
+                userAddress = fullRecord.address || "";
+            }
+        } catch (e) {
+            console.error("Error reading users database", e);
+        }
+    }
+
+    // Prefill modal placeholders
+    document.getElementById('profileDisplayName').textContent = user.name;
+    document.getElementById('profileDisplayUsername').textContent = user.contact;
+    document.getElementById('profileInputName').value = user.name;
+    document.getElementById('profileInputUsername').value = user.contact;
+    document.getElementById('profileInputAddress').value = userAddress;
+
+    // Reset alert status
+    const alertDiv = document.getElementById('profileAlert');
+    if (alertDiv) alertDiv.classList.add('d-none');
+
+    $('#profileModal').modal('show');
+}
+
+// Save detailed profile edits
+function saveProfileDetails(event) {
+    event.preventDefault();
+
+    const newName = document.getElementById('profileInputName').value.trim();
+    const username = document.getElementById('profileInputUsername').value.trim();
+    const newAddress = document.getElementById('profileInputAddress').value.trim();
+
+    // Fetch users database
+    let db = [];
+    const savedDb = localStorage.getItem('users_database');
+    if (savedDb) {
+        try {
+            db = JSON.parse(savedDb);
+        } catch (e) {
+            db = [];
+        }
+    }
+
+    // Find and update matched user
+    const matchedIndex = db.findIndex(u => u.username.toLowerCase() === username.toLowerCase());
+    if (matchedIndex !== -1) {
+        db[matchedIndex].name = newName;
+        db[matchedIndex].address = newAddress;
+        localStorage.setItem('users_database', JSON.stringify(db));
+    }
+
+    // Update active user session
+    const updatedUserObj = { name: newName, contact: username };
+    localStorage.setItem('currentUser', JSON.stringify(updatedUserObj));
+
+    // Update visual layouts
+    updateNavbarLoggedInUser();
+    document.getElementById('profileDisplayName').textContent = newName;
+
+    // Pre-fill checkout if form is currently open
+    const checkoutName = document.getElementById('checkoutName');
+    const checkoutAddress = document.getElementById('checkoutAddress');
+    if (checkoutName) checkoutName.value = newName;
+    if (checkoutAddress) checkoutAddress.value = newAddress;
+
+    const alertDiv = document.getElementById('profileAlert');
+    if (alertDiv) {
+        alertDiv.textContent = "Profile updated successfully!";
+        alertDiv.classList.remove('d-none');
+    }
+
+    setTimeout(() => {
+        $('#profileModal').modal('hide');
+    }, 800);
+}
+
+// Handle Profile Logout trigger
+function handleProfileLogout() {
+    $('#profileModal').modal('hide');
+    // Allow animation to complete before clearing session
+    setTimeout(() => {
+        handleLogout();
+    }, 200);
+}
 
 // Category Modal Loader
 function openCategoryModal(categoryKey) {
@@ -229,8 +561,59 @@ function updateCartUI() {
 
 // Open checkout form
 function openCheckoutModal() {
+    const user = localStorage.getItem('currentUser');
+    if (!user) {
+        // Enforce login (allowSkip = false)
+        // Set callback to resume checkout after successful login
+        showLoginModal(false, () => {
+            // Once user logs in, resume checkout modal
+            openCheckoutModal();
+        });
+        return;
+    }
+
     const drawer = document.getElementById('cartDrawer');
     if (drawer) drawer.classList.remove('open');
+
+    // Auto-prefill values if present
+    const parsedUser = JSON.parse(user);
+    const checkoutNameInput = document.getElementById('checkoutName');
+    const checkoutPhoneInput = document.getElementById('checkoutPhone');
+    const checkoutAddressInput = document.getElementById('checkoutAddress');
+
+    // Retrieve users list database from LocalStorage to get stored address
+    let userAddress = "";
+    const username = parsedUser.contact;
+    const savedDb = localStorage.getItem('users_database');
+    if (savedDb) {
+        try {
+            const db = JSON.parse(savedDb);
+            const fullRecord = db.find(u => u.username.toLowerCase() === username.toLowerCase());
+            if (fullRecord) {
+                userAddress = fullRecord.address || "";
+            }
+        } catch (e) {
+            console.error(e);
+        }
+    }
+
+    if (checkoutNameInput && !checkoutNameInput.value) {
+        checkoutNameInput.value = parsedUser.name || "";
+    }
+
+    if (checkoutPhoneInput && !checkoutPhoneInput.value) {
+        const digits = username.replace(/\D/g, '');
+        if (digits.length === 10) {
+            checkoutPhoneInput.value = digits;
+        } else if (/^\d+$/.test(username)) {
+            checkoutPhoneInput.value = username;
+        }
+    }
+
+    if (checkoutAddressInput && !checkoutAddressInput.value) {
+        checkoutAddressInput.value = userAddress;
+    }
+
     $('#checkoutModal').modal('show');
     resetPromoUI();
     updateCheckoutTotal();
@@ -257,7 +640,7 @@ function applyPromoCode() {
     resetPromoUI();
 
     const vouchers = {
-        "FOODIEGOO50": { type: "percent", value: 50, minCart: 0, maxLimit: 300, desc: "FOODIEGOO50 Voucher applied! Flat 50% discount." },
+        "FOODIEGO50": { type: "percent", value: 50, minCart: 0, maxLimit: 300, desc: "FOODIEGO50 Voucher applied! Flat 50% discount." },
         "WELCOME100": { type: "flat", value: 100, minCart: 300, maxLimit: 100, desc: "WELCOME100 Voucher applied! Flat \u20B9100 Off." },
         "GOLDEN25": { type: "percent", value: 25, minCart: 150, maxLimit: 150, desc: "GOLDEN25 Voucher applied! 25% Off up to \u20B9150." },
         "SAVE10": { type: "percent", value: 10, minCart: 0, maxLimit: 100, desc: "SAVE10 Voucher applied! 10% discount." },
@@ -287,7 +670,7 @@ function applyPromoCode() {
     } else {
         activeDiscount = { code: "", type: "", value: 0, minCart: 0, maxLimit: Infinity, desc: "" };
         if (errorMsg) {
-            errorMsg.textContent = "Invalid Voucher Code! Try SAVE10, FEAST20, or FOODIEGOO50.";
+            errorMsg.textContent = "Invalid Voucher Code! Try SAVE10, FEAST20, or FOODIEGO50.";
             errorMsg.classList.remove('d-none');
         }
         updateCheckoutTotal();
